@@ -12,6 +12,7 @@ using LabApi.Features.Console;
 using LabApi.Features.Wrappers;
 using CedMod.Addons.Sentinal;
 using CedMod.Addons.Sentinal.Patches;
+using CommandSystem.Commands.RemoteAdmin.Inventory;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Features.Enums;
 using MapGeneration;
