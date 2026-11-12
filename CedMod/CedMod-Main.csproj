@@ -202,7 +202,7 @@
     <Reference Include="DigitalDust">
       <HintPath>..\References\DigitalDust.dll</HintPath>
     </Reference>
-    <Reference Include="Exiled.API, Version=9.15.2.0, Culture=neutral, processorArchitecture=Amd64">
+    <!-- <Reference Include="Exiled.API, Version=9.15.2.0, Culture=neutral, processorArchitecture=Amd64">
       <HintPath>..\packages\ExMod.Exiled.9.15.2\lib\net48\Exiled.API.dll</HintPath>
     </Reference>
     <Reference Include="Exiled.CreditTags, Version=9.15.2.0, Culture=neutral, processorArchitecture=Amd64">
@@ -222,7 +222,7 @@
     </Reference>
     <Reference Include="Exiled.Permissions, Version=9.15.2.0, Culture=neutral, processorArchitecture=Amd64">
       <HintPath>..\packages\ExMod.Exiled.9.15.2\lib\net48\Exiled.Permissions.dll</HintPath>
-    </Reference>
+    </Reference>-->
     <Reference Include="LabApi">
       <HintPath>..\References\LabApi.dll</HintPath>
     </Reference>
@@ -374,9 +374,6 @@
     </Reference>
     <Reference Include="UnityEngine.PhysicsModule">
       <HintPath>..\References\UnityEngine.PhysicsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="YamlDotNet">
-      <HintPath>..\References\YamlDotNet.dll</HintPath>
     </Reference>
     <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
       <HintPath>..\packages\YamlDotNet.11.0.1\lib\net45\YamlDotNet.dll</HintPath>
