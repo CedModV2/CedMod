@@ -84,7 +84,7 @@ namespace CedMod
 
                 if (!resp.IsSuccessStatusCode)
                 {
-                    if (resp.StatusCode == HttpStatusCode.PreconditionRequired)
+                    if (resp.StatusCode == (HttpStatusCode)428)
                     {
                         VerificationChallenge.CompletedChallenge = false;
                         VerificationChallenge.ChallengeStarted = false;

@@ -5,11 +5,12 @@ using System.Net.Http;
 using CedMod.Addons.QuerySystem;
 using CommandSystem;
 using Exiled.Loader;
+using LabApi.Loader;
+using LabApi.Loader.Features.Plugins;
+using LabApi.Loader.Features.Yaml;
 using MEC;
 using Newtonsoft.Json;
 using RoundRestarting;
-using Serialization;
-
 namespace CedMod.Commands
 {
     [CommandHandler(typeof(GameConsoleCommandHandler))]
@@ -52,7 +53,7 @@ namespace CedMod.Commands
                 CedModMain.Singleton.Config.CedMod.CedModApiKey = key;
                 QuerySystem.QuerySystemKey = PanelResponse["QueryKey"];
 #if !EXILED
-                File.WriteAllText(Path.Combine(CedModMain.PluginConfigFolder, "config.yml"), YamlParser.Serializer.Serialize(CedModMain.Singleton.Config));
+                File.WriteAllText(Path.Combine(CedModMain.PluginConfigFolder, "config.yml"), YamlConfigParser.Serializer.Serialize(CedModMain.Singleton.Config));
 #else
                 var pluginConfigs = ConfigManager.LoadSorted(ConfigManager.Read());
                 Config cedModCnf = pluginConfigs[CedModMain.Singleton.Prefix] as Config;

@@ -39,7 +39,7 @@ namespace CedMod.Addons.QuerySystem
                         }
                         else
                         {
-                            if (response.StatusCode == HttpStatusCode.PreconditionRequired)
+                            if (response.StatusCode == (HttpStatusCode)428)
                             {
                                 VerificationChallenge.CompletedChallenge = false;
                                 VerificationChallenge.ChallengeStarted = false;
