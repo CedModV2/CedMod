@@ -4,7 +4,9 @@ using System.Linq;
 using System.Threading;
 using CommandSystem;
 using CommandSystem.Commands.RemoteAdmin;
+#if EXILED
 using Exiled.Events.EventArgs.Player;
+#endif
 using GameCore;
 using HarmonyLib;
 using RemoteAdmin;

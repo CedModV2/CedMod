@@ -10,7 +10,9 @@ using CedMod.Addons.Events;
 using CedMod.Addons.QuerySystem.WS;
 using CedMod.ApiModals;
 using CentralAuth;
+#if EXILED
 using Exiled.Loader;
+#endif
 using MapGeneration;
 using Newtonsoft.Json;
 using SCPSLAudioApi.AudioCore;

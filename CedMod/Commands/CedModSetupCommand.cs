@@ -4,7 +4,9 @@ using System.IO;
 using System.Net.Http;
 using CedMod.Addons.QuerySystem;
 using CommandSystem;
+#if EXILED
 using Exiled.Loader;
+#endif
 using LabApi.Loader;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Yaml;

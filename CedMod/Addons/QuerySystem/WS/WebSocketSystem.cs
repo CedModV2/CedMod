@@ -17,8 +17,10 @@ using CedMod.Addons.StaffInfo;
 using CedMod.ApiModals;
 using CedMod.Components;
 using CedMod.Patches;
+#if EXILED
 using Exiled.Loader;
 using Exiled.Permissions.Extensions;
+#endif
 using LabApi.Features.Console;
 using LabApi.Features.Wrappers;
 using MEC;

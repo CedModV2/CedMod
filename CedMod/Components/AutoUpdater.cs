@@ -6,7 +6,9 @@ using System.Security.Cryptography;
 using System.Threading.Tasks;
 using CedMod.Addons.QuerySystem;
 using CedMod.ApiModals;
+#if EXILED
 using Exiled.Loader;
+#endif
 using GameCore;
 using LabApi.Events.Arguments.ServerEvents;
 using Newtonsoft.Json;
