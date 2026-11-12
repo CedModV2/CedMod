@@ -61,7 +61,7 @@ namespace CedMod.Commands
 #endif
                 response = $"CedMod has been setup, using the identifier: {PanelResponse["QueryIdentifier"]}\nThe server will now be restarted,";
                 ServerStatic.StopNextRound = ServerStatic.NextRoundAction.Restart;
-                RoundRestart.ChangeLevel(true);
+                RoundRestart.ServerRestartRound();
             }
             return true;
         }

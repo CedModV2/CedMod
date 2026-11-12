@@ -5,6 +5,7 @@ using CedMod.Addons.Events;
 using CedMod.Addons.Events.Interfaces;
 using Hints;
 using InventorySystem.Disarming;
+using InventorySystem.Items;
 using LabApi.Features.Console;
 using LabApi.Features.Wrappers;
 using PlayerRoles;

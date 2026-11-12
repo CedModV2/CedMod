@@ -173,7 +173,7 @@ namespace CedMod.Components
                     File.WriteAllBytes(CedModMain.PluginLocation, FileToWriteDelayed);
                         
                     ServerStatic.StopNextRound = ServerStatic.NextRoundAction.Restart;
-                    RoundRestarting.RoundRestart.ChangeLevel(true);
+                    RoundRestarting.RoundRestart.ServerRestartRound();
                 });
             }
         }
@@ -198,7 +198,7 @@ namespace CedMod.Components
                     File.WriteAllBytes(CedModMain.PluginLocation, FileToWriteDelayed);
                         
                     ServerStatic.StopNextRound = ServerStatic.NextRoundAction.Restart;
-                    RoundRestarting.RoundRestart.ChangeLevel(true);
+                    RoundRestarting.RoundRestart.ServerRestartRound();
                 });
             }
         }
@@ -245,7 +245,7 @@ namespace CedMod.Components
                             File.WriteAllBytes(CedModMain.PluginLocation, data1);
                         
                             ServerStatic.StopNextRound = ServerStatic.NextRoundAction.Restart;
-                            RoundRestarting.RoundRestart.ChangeLevel(true);
+                            RoundRestarting.RoundRestart.ServerRestartRound();
                         }
                     }
                 }

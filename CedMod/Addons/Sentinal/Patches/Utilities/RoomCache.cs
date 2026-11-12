@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using AdminToys;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Events.Arguments.ServerEvents;
 using LabApi.Features.Console;
@@ -13,6 +14,7 @@ using PlayerRoles.PlayableScps;
 using PlayerStatsSystem;
 using UnityEngine;
 using Logger = LabApi.Features.Console.Logger;
+using PrimitiveObjectToy = LabApi.Features.Wrappers.PrimitiveObjectToy;
 
 namespace CedMod.Addons.Sentinal.Patches.Utilities
 {
@@ -87,12 +89,12 @@ namespace CedMod.Addons.Sentinal.Patches.Utilities
                                 try
                                 {
                                     var toy = PrimitiveObjectToy.Create(origin, Quaternion.identity, null, false);
-                                    toy.Type = PrimitiveType.Cube;
+                                    toy.Type = PrimitiveToyType.Cube;
                                     toy.Color = Color.red;
                                     toy.Spawn();
 
                                     toy = PrimitiveObjectToy.Create(origin, Quaternion.identity, null, false);
-                                    toy.Type = PrimitiveType.Cube;
+                                    toy.Type = PrimitiveToyType.Cube;
                                     toy.Color = Color.green;
                                     toy.Spawn();
                                 }

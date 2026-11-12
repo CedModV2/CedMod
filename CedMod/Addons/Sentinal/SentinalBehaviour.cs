@@ -16,6 +16,7 @@ using InventorySystem.Items.Firearms;
 using InventorySystem.Items.Firearms.Modules;
 using InventorySystem.Items.Firearms.Modules.Misc;
 using InventorySystem.Items.Firearms.ShotEvents;
+using InventorySystem.Items.Identifiers;
 using LabApi.Events.Arguments.Scp106Events;
 using LabApi.Features.Wrappers;
 using Newtonsoft.Json;

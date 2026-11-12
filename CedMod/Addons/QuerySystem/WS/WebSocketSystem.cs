@@ -913,7 +913,7 @@ namespace CedMod.Addons.QuerySystem.WS
                                 while (count > 0)
                                 {
                                     count--;
-                                    TeslaGateController.ServerReceiveMessage(plrKill.Connection, new TeslaHitMsg(TeslaGateHandler.TeslaKills[plrKill.UserId].gate));
+                                    TeslaGateController.ServerReceiveMessage(plrKill.Connection, new TeslaHitMsg(TeslaGateHandler.TeslaKills[plrKill.UserId].gate, TeslaGate.TriggerReason.PlayerTriggering));
                                 }
                             });
                             break;

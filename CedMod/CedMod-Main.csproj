@@ -154,7 +154,6 @@
     <Compile Include="Commands\InstallUpdateCommand.cs" />
     <Compile Include="Commands\LightColor.cs" />
     <Compile Include="Commands\RainbowLights.cs" />
-    <Compile Include="Commands\Redirect.cs" />
     <Compile Include="Commands\WarnCommand.cs" />
     <Compile Include="Components\AutoUpdater.cs" />
     <Compile Include="Components\RemoteAdminModificationHandler.cs" />
@@ -194,14 +193,17 @@
     <Reference Include="AmplifyBloom, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
       <HintPath>..\References\AmplifyBloom.dll</HintPath>
     </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>..\References\Assembly-CSharp-Publicized.dll</HintPath>
+    <Reference Include="LiteNetLib4Mirror">
+      <HintPath>..\References\LiteNetLib4Mirror-Publicized.dll</HintPath>
+    </Reference>
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>..\References\Northwood.SCPSL-Publicized.dll</HintPath>
     </Reference>
     <Reference Include="LabAPI">
       <HintPath>..\References\LabAPI.dll</HintPath>
     </Reference>
-    <Reference Include="Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-      <HintPath>..\References\Assembly-CSharp-firstpass.dll</HintPath>
+    <Reference Include="DigitalDust, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+      <HintPath>..\References\DigitalDust.dll</HintPath>
     </Reference>
     <Reference Include="BouncyCastle.Cryptography">
       <HintPath>..\References\BouncyCastle.Cryptography.dll</HintPath>
@@ -303,6 +305,9 @@
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Northwood.Versioning">
+      <HintPath>..\References\Northwood.Versioning.dll</HintPath>
     </Reference>
     <Reference Include="NorthwoodLib, Version=1.4.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\ExMod.Exiled.9.10.0\lib\net48\NorthwoodLib.dll</HintPath>

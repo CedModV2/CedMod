@@ -18,7 +18,6 @@ using LabApi.Features.Enums;
 using MapGeneration;
 using MEC;
 using Newtonsoft.Json;
-using Version = GameCore.Version;
 
 namespace CedMod.Addons.QuerySystem
 {

@@ -51,11 +51,11 @@
         <Reference Include="AmplifyBloom, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
           <HintPath>..\References\AmplifyBloom.dll</HintPath>
         </Reference>
-        <Reference Include="Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-          <HintPath>..\References\Assembly-CSharp-publicized.dll</HintPath>
+        <Reference Include="Northwood.SCPSL, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+          <HintPath>..\References\Northwood.SCPSL-publicized.dll</HintPath>
         </Reference>
-        <Reference Include="Assembly-CSharp-firstpass, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
-          <HintPath>..\References\Assembly-CSharp-firstpass.dll</HintPath>
+        <Reference Include="DigitalDust, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null">
+          <HintPath>..\References\DigitalDust.dll</HintPath>
         </Reference>
         <Reference Include="BouncyCastle.Crypto, Version=1.8.8.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
           <HintPath>..\References\BouncyCastle.Crypto.dll</HintPath>
