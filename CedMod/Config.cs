@@ -1,6 +1,9 @@
 ﻿using System.ComponentModel;
 using CedMod.Addons.Events;
 using CedMod.Addons.QuerySystem;
+#if EXILED
+using Exiled.API.Interfaces;
+#endif
 
 namespace CedMod
 {
