@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if EXILED
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,6 +12,7 @@ using HarmonyLib;
 using LabApi.Features.Console;
 using NorthwoodLib.Pools;
 using RemoteAdmin;
+#endif
 
 namespace CedMod.Addons.QuerySystem.Patches
 {

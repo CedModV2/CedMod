@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using CedMod.Addons.Events.Interfaces;
-using Exiled.API.Interfaces;
 using LabApi.Loader.Features.Plugins;
 
 namespace CedMod.Addons.Events

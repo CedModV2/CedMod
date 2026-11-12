@@ -22,9 +22,11 @@ using CedMod.Components;
 using CedMod.Error;
 using CentralAuth;
 using CommandSystem;
+#if EXILED
 using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.Loader;
+#endif
 using HarmonyLib;
 using Interactables.Interobjects.DoorUtils;
 using LabApi.Events.CustomHandlers;

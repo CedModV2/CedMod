@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if EXILED
+using System;
 using System.Linq;
 using System.Text;
 using Exiled.API.Extensions;
@@ -8,6 +9,7 @@ using Exiled.Permissions.Features;
 using HarmonyLib;
 using LabApi.Features.Console;
 using NorthwoodLib.Pools;
+#endif
 
 namespace CedMod.Addons.QuerySystem.Patches
 {

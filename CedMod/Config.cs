@@ -1,7 +1,6 @@
 ﻿using System.ComponentModel;
 using CedMod.Addons.Events;
 using CedMod.Addons.QuerySystem;
-using Exiled.API.Interfaces;
 
 namespace CedMod
 {
