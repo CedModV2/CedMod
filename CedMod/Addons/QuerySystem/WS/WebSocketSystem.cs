@@ -1163,7 +1163,8 @@ namespace CedMod.Addons.QuerySystem.WS
                                 KickPower = (byte)perm.KickPower,
                                 Permissions = (ulong)perm.Permissions,
                                 RequiredKickPower = (byte)perm.RequiredKickPower,
-                                Shared = false
+                                Shared = false,
+                                Name = perm.Name,
                             });
 
 #if EXILED
