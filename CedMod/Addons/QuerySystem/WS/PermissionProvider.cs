@@ -35,6 +35,11 @@ namespace CedMod.Addons.QuerySystem.WS
 
             return perms.ToArray();
         }
+        
+        public bool HasPermission(Player player, string specificPermission)
+        {
+            return HasPermissions(player, specificPermission);
+        }
 
         public bool HasPermissions(Player player, params string[] permissions)
         {
@@ -110,6 +115,11 @@ namespace CedMod.Addons.QuerySystem.WS
         public void RemovePermissions(Player player, params string[] permissions)
         {
             Logger.Warn("A plugin tried granting permissions, CedMod permission management does not support this.");
+        }
+
+        public void ReloadPermissions()
+        {
+            
         }
 
         private string GetGroup(string userId)
