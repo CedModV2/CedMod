@@ -127,6 +127,9 @@ namespace CedMod.Addons.AdminSitSystem
         
         public void OnPlayerLeft(PlayerLeftEventArgs ev)
         {
+            if (ev.Player.UserId == null)
+                return;
+            
             var sit = Singleton.Sits.FirstOrDefault(s => s.Players.Any(s => s.UserId == ev.Player.UserId));
             if (sit != null)
             {
