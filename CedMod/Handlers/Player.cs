@@ -25,6 +25,10 @@ namespace CedMod.Handlers
         {
             VoicePacketPacket.Floats.Remove(ev.Player.ReferenceHub.netId);
             VoicePacketPacket.OpusDecoders.Remove(ev.Player.ReferenceHub.netId);
+            
+            if (ev.Player.UserId == null)
+                return;
+            
             lock (BanSystem.CachedStates)
             {
                 BanSystem.CachedStates.Remove(ev.Player.UserId);
