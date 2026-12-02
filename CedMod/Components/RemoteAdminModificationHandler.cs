@@ -14,17 +14,17 @@ using Logger = LabApi.Features.Console.Logger;
 
 namespace CedMod.Components
 {
-    public class RemoteAdminModificationHandler: MonoBehaviour
+    public class RemoteAdminModificationHandler : MonoBehaviour
     {
         public ReferenceHub HostHub;
         public ReferenceHub LocalHub;
         public float ReportGetTimer { get; set; }
         public float WatchlistGetTimer { get; set; }
         public float UiBlinkTimer { get; set; }
-        
+
         public static List<WatchList> Watchlist { get; set; } = new List<WatchList>();
         public static List<WatchListGroup> GroupWatchlist { get; set; } = new List<WatchListGroup>();
-        
+
         public static List<Reports> ReportsList { get; set; } = new List<Reports>();
         public static RemoteAdminModificationHandler Singleton;
         public static Dictionary<Player, Tuple<int, DateTime>> ReportUnHandledState { get; set; } = new Dictionary<Player, Tuple<int, DateTime>>();
@@ -38,7 +38,7 @@ namespace CedMod.Components
         {
             Singleton = this;
         }
-        
+
         public static Task UpdateReport(string reportId, string user, HandleStatus status, string reason)
         {
             return Task.Run(async () =>
@@ -66,12 +66,12 @@ namespace CedMod.Components
         {
             Singleton.ReportGetTimer = 30;
         }
-        
+
         public static void UpdateWatchList()
         {
             Singleton.WatchlistGetTimer = 30;
         }
-        
+
         public void Update()
         {
             if (VerificationChallenge.CompletedChallenge && VerificationChallenge.verificationTime.Elapsed.Hours >= 1)
@@ -79,18 +79,19 @@ namespace CedMod.Components
                 VerificationChallenge.CompletedChallenge = false;
                 VerificationChallenge.ChallengeStarted = false;
             }
+
             if (HostHub == null && ReferenceHub.TryGetHostHub(out ReferenceHub host))
                 HostHub = host;
             if (LocalHub == null && ReferenceHub.TryGetLocalHub(out ReferenceHub local))
                 LocalHub = local;
-            
+
             if (ReferenceHub._hostHub == null || ReferenceHub.HostHub == null || ReferenceHub.HostHub.characterClassManager == null || ReferenceHub.HostHub.netId != HostHub.netId)
                 ReferenceHub._hostHub = HostHub;
-            
+
             if (ReferenceHub._localHub == null || ReferenceHub.LocalHub == null || ReferenceHub.LocalHub.characterClassManager == null || ReferenceHub.LocalHub.netId != LocalHub.netId)
                 ReferenceHub._localHub = HostHub;
-            
-            
+
+
             ReportGetTimer += Time.deltaTime;
             WatchlistGetTimer += Time.deltaTime;
 
@@ -99,7 +100,7 @@ namespace CedMod.Components
                 ReportGetTimer = 0;
                 Task.Run(async () => await GetReports());
             }
-            
+
             if (WatchlistGetTimer >= 30)
             {
                 WatchlistGetTimer = 0;
@@ -139,6 +140,7 @@ namespace CedMod.Components
                             {
                                 rept.AssignedHandler = dat.UserIdMap.FirstOrDefault(s => s.Key == dat.ReportUserIdMap[rept.Id.ToString()]).Value;
                             }
+
                             reportsList.Add(rept);
                         }
 
@@ -151,7 +153,7 @@ namespace CedMod.Components
                 Logger.Error($"Error ocurred when trying to load Reports: {e}");
             }
         }
-        
+
         public async Task GetWatchlist()
         {
             try
@@ -170,7 +172,7 @@ namespace CedMod.Components
                     else
                     {
                         var dat = JsonConvert.DeserializeObject<WatchListGetResponse>(await response.Content.ReadAsStringAsync());
-                    
+
                         List<WatchList> watchLists = new List<WatchList>();
                         foreach (var rept in dat.WatchList.List)
                         {
@@ -182,11 +184,12 @@ namespace CedMod.Components
                                     Logger.Debug($"Found user in map for {rept.Id} as {dat.WatchList.IdMap[rept.Id.ToString()]} {dat.UserIdMap.Any(s => s.Key == dat.WatchList.IdMap[rept.Id.ToString()])}");
                                 rept.Issuer = dat.UserIdMap.FirstOrDefault(s => s.Key == dat.WatchList.IdMap[rept.Id.ToString()]).Value;
                             }
+
                             watchLists.Add(rept);
                         }
 
                         Watchlist = watchLists;
-                    
+
                         List<WatchListGroup> watchListGroups = new List<WatchListGroup>();
                         foreach (var rept in dat.WatchListGroup.List)
                         {
@@ -198,6 +201,7 @@ namespace CedMod.Components
                                     Logger.Debug($"Found user in map for {rept.Id} as {dat.WatchListGroup.IdMap[rept.Id.ToString()]} {dat.UserIdMap.Any(s => s.Key == dat.WatchListGroup.IdMap[rept.Id.ToString()])}");
                                 rept.Issuer = dat.UserIdMap.FirstOrDefault(s => s.Key == dat.WatchListGroup.IdMap[rept.Id.ToString()]).Value;
                             }
+
                             watchListGroups.Add(rept);
                         }
 
@@ -210,83 +214,85 @@ namespace CedMod.Components
                 Logger.Error($"Error ocurred when trying to load Watchlist: {e}");
             }
         }
-        
+
         public List<string> Requesting = new List<string>();
 
-        public async void ResolvePreferences(Player player, Action callback)
+        public void ResolvePreferences(Player player, Action callback)
         {
             if (CedModMain.Singleton.Config.QuerySystem.Debug)
                 Logger.Debug($"start get pref 1");
             if (Requesting.Contains(player.UserId))
-                return; 
-            
+                return;
+
             Requesting.Add(player.UserId);
             if (CedModMain.Singleton.Config.QuerySystem.Debug)
                 Logger.Debug($"start get pref 2");
 
-           
-            try
+
+            Task.Run(async () =>
             {
-                using (HttpClient client = new HttpClient())
+                try
                 {
-                    client.DefaultRequestHeaders.Add("X-ServerIp", ServerConsole.Ip);
-                    await VerificationChallenge.AwaitVerification();
-                    var resp = await client.SendAsync(new HttpRequestMessage(HttpMethod.Options, $"http{(QuerySystem.UseSSL ? "s" : "")}://" + QuerySystem.CurrentMaster + $"/Api/v3/GetUserPreferences/{QuerySystem.QuerySystemKey}?id={player.UserId}"));
-                    var respString = await resp.Content.ReadAsStringAsync();
-                    if (resp.StatusCode != HttpStatusCode.OK)
+                    using (HttpClient client = new HttpClient())
                     {
-                        if (resp.StatusCode == HttpStatusCode.BadRequest && (respString == "user does not have prefs setup" || respString == "User could not be found, please ensure you have a CedMod account linked to the correct SteamId and DiscordId"))
+                        client.DefaultRequestHeaders.Add("X-ServerIp", ServerConsole.Ip);
+                        await VerificationChallenge.AwaitVerification();
+                        var resp = await client.SendAsync(new HttpRequestMessage(HttpMethod.Options, $"http{(QuerySystem.UseSSL ? "s" : "")}://" + QuerySystem.CurrentMaster + $"/Api/v3/GetUserPreferences/{QuerySystem.QuerySystemKey}?id={player.UserId}"));
+                        var respString = await resp.Content.ReadAsStringAsync();
+                        if (resp.StatusCode != HttpStatusCode.OK)
                         {
-                        
+                            if (resp.StatusCode == HttpStatusCode.BadRequest && (respString == "user does not have prefs setup" || respString == "User could not be found, please ensure you have a CedMod account linked to the correct SteamId and DiscordId"))
+                            {
+                            }
+                            else
+                            {
+                                Logger.Error($"Failed to Request UserPreferences: {resp.StatusCode} | {respString}");
+                            }
                         }
                         else
                         {
-                            Logger.Error($"Failed to Request UserPreferences: {resp.StatusCode} | {respString}");
+                            if (CedModMain.Singleton.Config.QuerySystem.Debug)
+                                Logger.Debug($"Got preferences: {respString}");
+                            IngameUserPreferences cmData = JsonConvert.DeserializeObject<IngameUserPreferences>(respString);
+                            if (IngameUserPreferencesMap.ContainsKey(player))
+                                IngameUserPreferencesMap[player] = cmData;
+                            else
+                                IngameUserPreferencesMap.Add(player, cmData);
+
+                            if (callback != null)
+                                callback.Invoke();
                         }
                     }
-                    else
-                    {
-                        if (CedModMain.Singleton.Config.QuerySystem.Debug)
-                            Logger.Debug($"Got preferences: {respString}");
-                        IngameUserPreferences cmData = JsonConvert.DeserializeObject<IngameUserPreferences>(respString);
-                        if (IngameUserPreferencesMap.ContainsKey(player))
-                            IngameUserPreferencesMap[player] = cmData;
-                        else 
-                            IngameUserPreferencesMap.Add(player, cmData);
-                    
-                        if (callback != null)
-                            callback.Invoke();
-                    }
                 }
-            }
-            catch (Exception e)
-            {
-                Debug.LogError(e);
-            }
-            
-            Requesting.Remove(player.UserId);
+                catch (Exception e)
+                {
+                    Debug.LogError(e);
+                }
+
+                Requesting.Remove(player.UserId);
+            });
         }
     }
-    
+
     public class WatchListGroupResponse
     {
         public List<WatchListGroup> List { get; set; }
         public Dictionary<string, string> IdMap { get; set; }
     }
-    
+
     public class WatchListResponse
     {
         public List<WatchList> List { get; set; }
         public Dictionary<string, string> IdMap { get; set; }
     }
-    
+
     public class WatchListGetResponse
     {
         public WatchListResponse WatchList { get; set; }
         public WatchListGroupResponse WatchListGroup { get; set; }
         public Dictionary<string, UserObject> UserIdMap { get; set; }
     }
-    
+
     public class WatchListGroup
     {
         public int Id { get; set; }
@@ -299,7 +305,7 @@ namespace CedMod.Components
         public DateTime Added { get; set; }
         public TimeSpan? TimedEntry { get; set; }
     }
-    
+
     public class WatchList
     {
         public int Id { get; set; }
