@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using CedMod.Addons.QuerySystem;
+using CedMod.Patches;
 using HarmonyLib;
 using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Events.CustomHandlers;
@@ -54,7 +55,7 @@ namespace CedMod.Addons.Sentinal.Patches
 
                 if (!Tracker.ContainsKey(conn.identity.netId))
                 {
-                    if (BanSystem.Authenticating.Contains(msg.Speaker)) //hint is removed by authenticator
+                    if (BanSystem.Authenticating.Contains(msg.Speaker) && QueryServerEvents.ResolveTask.ContainsKey(plr.UserId)) //hint is removed by authenticator
                         ThreadDispatcher.ThreadDispatchQueue.Enqueue(() =>
                         {
                             if (plr == null || plr.ReferenceHub == null || plr.GameObject == null)
@@ -85,7 +86,7 @@ namespace CedMod.Addons.Sentinal.Patches
 
                 PacketsSent[conn.identity.netId].Add((len, lowest, highest));
                 
-                if (BanSystem.Authenticating.Contains(msg.Speaker) || lowest <= -6 || highest >= 6 || len != 480)
+                if ((BanSystem.Authenticating.Contains(msg.Speaker) && QueryServerEvents.ResolveTask.ContainsKey(plr.UserId)) || lowest <= -6 || highest >= 6 || len != 480)
                 {
                     return false;
                 }

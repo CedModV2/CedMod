@@ -23,6 +23,7 @@ namespace CedMod.Addons.QuerySystem
 {
     public class QueryServerEvents: CustomEventsHandler
     {
+        public static Dictionary<string, Task> ResolveTask =  new Dictionary<string, Task>();
         private bool _first = false;
 
         public static void CreateMapLayout()
@@ -51,7 +52,7 @@ namespace CedMod.Addons.QuerySystem
             if (QuerySystem.ReservedSlotUserids.Contains(ev.UserId))
                 ev.CanJoin = true;
             
-            Task.Run(async () =>
+            ResolveTask.Add(ev.UserId, Task.Run(async () =>
             {
                 try
                 {
@@ -69,7 +70,7 @@ namespace CedMod.Addons.QuerySystem
                 {
                     Logger.Error(e);
                 }
-            });
+            }));
             
             base.OnPlayerPreAuthenticating(ev);
         }
@@ -301,6 +302,7 @@ namespace CedMod.Addons.QuerySystem
 
         public override void OnServerRoundRestarted()
         {
+            ResolveTask.Clear();
             WebSocketSystem.Enqueue(new QueryCommand()
             {
                 Recipient = "ALL",
