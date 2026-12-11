@@ -25,8 +25,7 @@ namespace CedMod.Patches
             {
                 Logger.Warn("Failed to find user id for " + peer.EndPoint);
             }
-
-            Logger.Info("Testing....");
+            
             if (QueryServerEvents.ResolveTask.TryGetValue(userId.UserId, out var resolvedTask))
             {
                 Task.Run(async () =>
@@ -40,8 +39,6 @@ namespace CedMod.Patches
                             ConnectedPopup.Show(conn, $"Awaiting CedMod Authentication... {watch.Elapsed.TotalSeconds:F0}/10s max");
                         });
                     }
-                    
-                    Logger.Info($"Testing.... {resolvedTask.Status.ToString()}");
                     
                     ThreadDispatcher.ThreadDispatchQueue.Enqueue(() =>
                     {
