@@ -171,6 +171,7 @@ namespace CedMod.Components
                     if (RestartQueued)
                         return;
                     
+                    RestartQueued = true;
                     Logger.Info($"Installing update {Pending.VersionString} - {Pending.VersionCommit}");
                     await InstallUpdateDelayed();
                     await Task.Delay(2000);
@@ -201,7 +202,8 @@ namespace CedMod.Components
                 {
                     if (RestartQueued)
                         return;
-                    
+
+                    RestartQueued = true;
                     Logger.Info($"Saving update {Pending.VersionString} - {Pending.VersionCommit}");
                     Logger.Info($"Saving to: {CedModMain.PluginLocation}");
                     File.WriteAllBytes(CedModMain.PluginLocation, FileToWriteDelayed);
