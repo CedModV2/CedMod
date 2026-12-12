@@ -51,6 +51,9 @@ namespace CedMod.Addons.QuerySystem
         {
             if (QuerySystem.ReservedSlotUserids.Contains(ev.UserId))
                 ev.CanJoin = true;
+
+            if (ResolveTask.ContainsKey(ev.UserId))
+                ResolveTask.Remove(ev.UserId);
             
             ResolveTask.Add(ev.UserId, Task.Run(async () =>
             {
