@@ -28,6 +28,7 @@ namespace CedMod.Components
         public float TimePassedUpdateNotify;
         
         public bool Installing = false;
+        public bool RestartQueued = false;
         public Byte[] FileToWriteDelayed;
         
         public bool ForceLog { get; set; }
@@ -167,6 +168,9 @@ namespace CedMod.Components
             {
                 Task.Run(async () =>
                 {
+                    if (RestartQueued)
+                        return;
+                    
                     Logger.Info($"Installing update {Pending.VersionString} - {Pending.VersionCommit}");
                     await InstallUpdateDelayed();
                     await Task.Delay(2000);
@@ -195,6 +199,9 @@ namespace CedMod.Components
             {
                 Task.Run(() =>
                 {
+                    if (RestartQueued)
+                        return;
+                    
                     Logger.Info($"Saving update {Pending.VersionString} - {Pending.VersionCommit}");
                     Logger.Info($"Saving to: {CedModMain.PluginLocation}");
                     File.WriteAllBytes(CedModMain.PluginLocation, FileToWriteDelayed);
