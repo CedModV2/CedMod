@@ -163,6 +163,12 @@ namespace CedMod.Addons.Sentinal.Patches
                 {
                     doChecking = false;
                 }
+
+                //exclude surface
+                if (hub.TryGetCurrentRoom(out var room) && room.Zone == FacilityZone.Surface)
+                {
+                    doChecking = false;
+                }
                 
                 bool losCheckInvisible = false;
                 
