@@ -166,12 +166,12 @@ namespace CedMod.Components
             
             if (CedModMain.Singleton.Config.CedMod.AutoUpdate && CedModMain.Singleton.Config.CedMod.AutoUpdateRoundEnd && Pending != null && !Installing)
             {
+                if (RestartQueued)
+                    return;
+                    
+                RestartQueued = true;
                 Task.Run(async () =>
                 {
-                    if (RestartQueued)
-                        return;
-                    
-                    RestartQueued = true;
                     Logger.Info($"Installing update {Pending.VersionString} - {Pending.VersionCommit}");
                     await InstallUpdateDelayed();
                     await Task.Delay(2000);
@@ -198,12 +198,12 @@ namespace CedMod.Components
             
             if (CedModMain.Singleton.Config.CedMod.AutoUpdate && CedModMain.Singleton.Config.CedMod.AutoUpdateRoundEnd && Pending != null && Installing && FileToWriteDelayed.Length >= 1)
             {
+                if (RestartQueued)
+                    return;
+
+                RestartQueued = true;
                 Task.Run(() =>
                 {
-                    if (RestartQueued)
-                        return;
-
-                    RestartQueued = true;
                     Logger.Info($"Saving update {Pending.VersionString} - {Pending.VersionCommit}");
                     Logger.Info($"Saving to: {CedModMain.PluginLocation}");
                     File.WriteAllBytes(CedModMain.PluginLocation, FileToWriteDelayed);
