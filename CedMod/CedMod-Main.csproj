@@ -203,6 +203,30 @@
     <Reference Include="DigitalDust">
       <HintPath>..\References\DigitalDust.dll</HintPath>
     </Reference>
+    <Reference Include="Exiled.API, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.API.dll</HintPath>
+    </Reference>
+    <Reference Include="Exiled.CreditTags, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.CreditTags.dll</HintPath>
+    </Reference>
+    <Reference Include="Exiled.CustomItems, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.CustomItems.dll</HintPath>
+    </Reference>
+    <Reference Include="Exiled.CustomRoles, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.CustomRoles.dll</HintPath>
+    </Reference>
+    <Reference Include="Exiled.Events, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.Events.dll</HintPath>
+    </Reference>
+    <Reference Include="Exiled.Loader, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.Loader.dll</HintPath>
+    </Reference>
+    <Reference Include="Exiled.Permissions, Version=10.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Exiled.Permissions.dll</HintPath>
+    </Reference>
+    <Reference Include="LabApi, Version=2.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\LabApi.dll</HintPath>
+    </Reference>
     <!-- <Reference Include="Exiled.API, Version=9.15.2.0, Culture=neutral, processorArchitecture=Amd64">
       <HintPath>..\packages\ExMod.Exiled.9.15.2\lib\net48\Exiled.API.dll</HintPath>
     </Reference>
@@ -224,9 +248,6 @@
     <Reference Include="Exiled.Permissions, Version=9.15.2.0, Culture=neutral, processorArchitecture=Amd64">
       <HintPath>..\packages\ExMod.Exiled.9.15.2\lib\net48\Exiled.Permissions.dll</HintPath>
     </Reference>-->
-    <Reference Include="LabApi">
-      <HintPath>..\References\LabApi.dll</HintPath>
-    </Reference>
     <Reference Include="LiteNetLib4Mirror">
       <HintPath>..\References\LiteNetLib4Mirror-Publicized.dll</HintPath>
     </Reference>
@@ -246,11 +267,14 @@
     <Reference Include="Northwood.SCPSL">
       <HintPath>..\References\Northwood.SCPSL-Publicized.dll</HintPath>
     </Reference>
+    <Reference Include="Northwood.SCPSL, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\Northwood.SCPSL-Publicized.dll</HintPath>
+    </Reference>
     <Reference Include="Northwood.Versioning">
       <HintPath>..\References\Northwood.Versioning.dll</HintPath>
     </Reference>
-    <Reference Include="NorthwoodLib">
-      <HintPath>..\References\NorthwoodLib.dll</HintPath>
+    <Reference Include="NorthwoodLib, Version=1.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\NorthwoodLib.dll</HintPath>
     </Reference>
     <Reference Include="NVorbis, Version=0.10.5.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\NVorbis.0.10.5\lib\net45\NVorbis.dll</HintPath>
@@ -373,7 +397,7 @@
       <HintPath>..\References\UnityEngine.PhysicsModule.dll</HintPath>
     </Reference>
     <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
-      <HintPath>..\packages\YamlDotNet.11.0.1\lib\net45\YamlDotNet.dll</HintPath>
+      <HintPath>..\packages\ExMod.Exiled.10.0.0-beta1\lib\net48\YamlDotNet.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
