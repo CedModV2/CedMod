@@ -21,6 +21,8 @@ namespace CedMod.Patches
             if (!LiteNetLib4MirrorServer.Peers.TryGetValue(conn.connectionId, out var peer))
                 return true;
             
+            conn.isAuthenticated = true;
+            
             if (!CustomLiteNetLib4MirrorTransport.UserIds.TryGetValue(peer.EndPoint, out var userId))
             {
                 Logger.Warn("Failed to find user id for " + peer.EndPoint);
@@ -42,7 +44,6 @@ namespace CedMod.Patches
                     
                     ThreadDispatcher.ThreadDispatchQueue.Enqueue(() =>
                     {
-                        conn.isAuthenticated = true;
                         SceneMessage msg = new SceneMessage()
                         {
                             sceneName = NetworkManager.networkSceneName
