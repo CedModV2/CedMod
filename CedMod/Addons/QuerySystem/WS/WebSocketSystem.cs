@@ -17,6 +17,7 @@ using CedMod.Addons.StaffInfo;
 using CedMod.ApiModals;
 using CedMod.Components;
 using CedMod.Patches;
+using CentralAuth;
 #if EXILED
 using Exiled.Loader;
 using Exiled.Permissions.Extensions;
@@ -1259,7 +1260,7 @@ namespace CedMod.Addons.QuerySystem.WS
                 {
                     foreach (ReferenceHub plr in ReferenceHub.AllHubs)
                     {
-                        if (plr.isLocalPlayer)
+                        if (plr.isLocalPlayer || plr.authManager.InstanceMode != ClientInstanceMode.ReadyClient)
                             continue;
 
                         if (!plr.authManager.NorthwoodStaff && plr.authManager.UserId != null && !plr.authManager.UserId.EndsWith("@northwood") && !QuerySystem.Whitelist.Contains(plr.authManager.UserId) && !WhiteList.Users.Contains(plr.authManager.UserId))
