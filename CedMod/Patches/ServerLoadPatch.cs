@@ -44,6 +44,7 @@ namespace CedMod.Patches
                     
                     ThreadDispatcher.ThreadDispatchQueue.Enqueue(() =>
                     {
+                        ConnectedPopup.Clear(conn);
                         SceneMessage msg = new SceneMessage()
                         {
                             sceneName = NetworkManager.networkSceneName
